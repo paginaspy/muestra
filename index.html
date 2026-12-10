@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es-PY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peluquería</title>
+<style>
+:root{--vino:#4b1230;--tinta:#2b1420;--fondo:#f5f0f3;--linea:#cdb9c4;--cobre:#c4572b}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.5 "Trebuchet MS",Verdana,sans-serif;color:var(--tinta);background:var(--fondo);padding-bottom:88px}
+#aviso{background:var(--tinta);color:#fff;font-size:14px;padding:8px 20px;text-align:center}
+header{background:var(--vino);color:#fff}
+.tonos{display:flex;height:150px}
+.tonos i{flex:1;border-radius:0 0 40px 40px}
+.tonos i:nth-child(odd){height:82%}
+.caja{max-width:760px;margin:auto;padding:36px 20px}
+h1{font:700 clamp(44px,12vw,84px)/1 Georgia,serif}
+header p{font-size:20px;margin-top:14px;max-width:26ch}
+h2{font:700 30px/1.15 Georgia,serif;margin-bottom:8px}
+.serv{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--linea);cursor:pointer}
+.serv input{width:24px;height:24px;accent-color:var(--cobre);flex:none}
+.serv span{flex:1}.serv small{display:block;font-size:15px;color:#6b4d5c}
+.serv b{white-space:nowrap;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px 20px;margin-bottom:24px}
+.mapa{color:var(--vino);font-weight:700}
+.barra{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--linea);padding:12px 20px}
+.barra a{display:block;max-width:720px;margin:auto;background:#0b6b3a;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px;border-radius:8px}
+a:focus-visible,input:focus-visible{outline:3px solid var(--cobre);outline-offset:3px}
+</style></head><body>
+<div id="aviso" hidden>Página de muestra. El negocio y los precios son inventados.</div>
+<header><div class="tonos" aria-hidden="true"><i style="background:#1d1214"></i><i style="background:#4a2418"></i><i style="background:#7c3a1e"></i><i style="background:#b4552a"></i><i style="background:#cf8a4b"></i><i style="background:#e3b878"></i><i style="background:#f0dcb4"></i></div>
+<div class="caja"><h1 id="nombre"></h1><p id="frase"></p></div></header>
+<main><section class="caja"><h2>Servicios y precios</h2><p>Marcá lo que querés hacerte y pedí tu turno.</p><div id="servicios"></div></section>
+<section class="caja"><h2>Horarios</h2><dl id="horarios"></dl><h2>Dónde estamos</h2><p id="direccion"></p><a class="mapa" id="mapa" target="_blank" rel="noopener">Cómo llegar</a></section></main>
+<div class="barra"><a id="turno" target="_blank" rel="noopener">Pedir turno por WhatsApp</a></div>
+<script src="datos.js"></script><script>
+const $=i=>document.getElementById(i),N=NEGOCIO;
+document.title=N.nombre;$("aviso").hidden=!N.ejemplo;
+for(const k of["nombre","frase","direccion"])$(k).textContent=N[k];
+$("mapa").href=N.mapa;
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+for(const[d,h]of N.horarios)$("horarios").append(el("dt",d),el("dd",h));
+for(const[n,d,p]of N.servicios){const l=document.createElement("label");l.className="serv";const c=document.createElement("input");c.type="checkbox";c.value=n;const s=el("span",n);s.append(el("small",d));l.append(c,s,el("b","Gs. "+p.toLocaleString("es-PY")));$("servicios").append(l)}
+function enlace(){const s=[...document.querySelectorAll("input:checked")].map(c=>c.value);
+const t="Hola, quiero pedir un turno"+(s.length?" para: "+s.join(", "):"")+". ¿Qué horarios tienen?";
+$("turno").href="https://wa.me/"+N.whatsapp+"?text="+encodeURIComponent(t);
+$("turno").textContent="Pedir turno por WhatsApp"+(s.length?" ("+s.length+")":"")}
+$("servicios").onchange=enlace;enlace();
+</script></body></html>
