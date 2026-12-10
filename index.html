@@ -93,7 +93,7 @@ footer{padding:34px 0;color:var(--gris);font-size:15px}
 </main>
 <footer><div class="ancho"><span class="nombre"></span>. <span id="pie"></span> <a id="ig" target="_blank" rel="noopener" hidden>Instagram</a></div></footer>
 <div class="barra"><div class="ancho"><div id="resumen" aria-live="polite"></div><a class="boton" id="enviar" target="_blank" rel="noopener"></a></div></div>
-<script src="datos.js"></script><script>
+<!-- Al cambiar datos.js, subir este número para que nadie vea la versión vieja --><script src="datos.js?v=2"></script><script>
 const N=NEGOCIO,$=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 const turno=N.conTurno&&!new URLSearchParams(location.search).has("sinturno");
 const foto=(id,w,h)=>"https://images.unsplash.com/"+id+"?w="+w+(h?"&h="+h+"&fit=crop":"")+"&q=72&auto=format";
